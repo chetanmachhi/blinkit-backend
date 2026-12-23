@@ -33,3 +33,5 @@ export * from "./http/createHttpApp";
 export * from "./http/startServer";
 export * from "./config/loadEnv";
 export * from "./services/riderAssignment.service";
+
+export * from "./realtime";

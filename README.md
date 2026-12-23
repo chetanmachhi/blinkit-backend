@@ -29,6 +29,9 @@ npm install
 npm run dev            # everything on PORT (default 3000)
 ```
 
+Required env: `MONGO_URI`, `JWT_ACCESS_SECRET` and **`REDIS_URL`** (Upstash TLS URL,
+`rediss://...`). The server will not start without Redis: live tracking uses it.
+
 Health check: `GET /health` lists the mounted modules.
 
 ### Run one module on its own (the future microservice)
@@ -83,3 +86,23 @@ with the password from `DEMO_RIDER_PASSWORD` (default `Rider@123`).
 | POST | `/orders/:orderId/release` | give back before pickup |
 | POST | `/orders/:orderId/pickup` | sets status to out_for_delivery |
 | POST | `/orders/:orderId/deliver` | sets status to delivered |
+| PATCH | `/me/location` | `{ lat, lng, heading?, speed?, accuracy?, recordedAt? }` GPS fix while on an active order |
+
+## Live tracking
+
+Free stack: OpenFreeMap tiles (no key), MapLibre on web and native, socket.io + Redis (Upstash).
+
+1. The rider app sends a GPS fix (`PATCH /api/v1/delivery/me/location`) at most every 10 s,
+   and only after moving 50 m, while the rider has an active order.
+2. The backend caches it in Redis (`blinkit:rider:loc:<riderId>`, 15 min TTL), writes it to
+   `users.lastLocation` at most once a minute, and pushes it over socket.io:
+   - `store:<storeId>`: every store with an active order for that rider (from acceptance)
+   - `order:<orderId>`: only once the order is `out_for_delivery` (customer privacy)
+3. Viewers connect to socket.io at the API origin with `auth: { token: <access token> }`
+   and emit `track:order <orderId>` (customer, or store staff) or `track:store <storeId>`
+   (store staff). Events: `rider:location`, `order:updated`.
+4. Snapshots for first paint: `GET /api/orders/:orderId/track` (`tracking` field) and
+   `GET /api/v1/store/riders/live`.
+
+The socket.io Redis adapter makes events published by any process reach every other one,
+so this also works with the split module servers and with more than one instance.

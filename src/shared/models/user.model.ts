@@ -7,6 +7,17 @@ export interface IRefreshToken {
   userAgent: string;
 }
 
+/** Rider only: last known GPS fix, persisted at most once a minute. */
+export interface IRiderLastLocation {
+  point: { type: "Point"; coordinates: [number, number] };
+  heading?: number | null;
+  /** metres per second */
+  speed?: number | null;
+  /** metres */
+  accuracy?: number | null;
+  at: Date;
+}
+
 export interface IUser extends Document {
   _id: Types.ObjectId;
   name: string;
@@ -23,6 +34,8 @@ export interface IUser extends Document {
   isOnline?: boolean;
   /** Rider only */
   vehicleNumber?: string;
+  /** Rider only */
+  lastLocation?: IRiderLastLocation | null;
   refreshTokens: IRefreshToken[];
   createdAt: Date;
   updatedAt: Date;
@@ -33,6 +46,20 @@ const refreshTokenSchema = new Schema<IRefreshToken>(
     tokenHash: { type: String, required: true },
     expiresAt: { type: Date, required: true },
     userAgent: { type: String, required: true },
+  },
+  { _id: false }
+);
+
+const riderLastLocationSchema = new Schema<IRiderLastLocation>(
+  {
+    point: {
+      type: { type: String, enum: ["Point"], required: true },
+      coordinates: { type: [Number], required: true },
+    },
+    heading: { type: Number, default: null },
+    speed: { type: Number, default: null },
+    accuracy: { type: Number, default: null },
+    at: { type: Date, required: true },
   },
   { _id: false }
 );
@@ -58,6 +85,7 @@ const userSchema = new Schema<IUser>(
     lastLoginAt: { type: Date },
     isOnline: { type: Boolean },
     vehicleNumber: { type: String },
+    lastLocation: { type: riderLastLocationSchema, default: undefined },
     refreshTokens: [refreshTokenSchema],
   },
   { timestamps: true }

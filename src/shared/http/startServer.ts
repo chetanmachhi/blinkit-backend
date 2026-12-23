@@ -9,6 +9,13 @@ export interface StartServerOptions {
   nodeEnv: string;
   /** Runs after the DB connects and before the port opens. */
   onDatabaseReady?: () => Promise<void>;
+  /**
+   * Runs once the HTTP server exists, before it listens (e.g. attach socket.io).
+   * Failing here is fatal. May return a cleanup run first on shutdown.
+   */
+  onServerCreated?: (
+    server: http.Server
+  ) => Promise<(() => Promise<void>) | void>;
 }
 
 /**
@@ -39,12 +46,26 @@ export const startServer = async (
   }
 
   const server = http.createServer(app);
+
+  let cleanup: (() => Promise<void>) | void = undefined;
+  if (options.onServerCreated) {
+    try {
+      cleanup = await options.onServerCreated(server);
+    } catch (error) {
+      console.error(`${tag} Server setup failed:`, error);
+      process.exit(1);
+    }
+  }
+
   server.listen(options.port, () => {
     console.log(`${tag} Listening on port ${options.port} (${options.nodeEnv})`);
   });
 
   const shutdown = (signal: string): void => {
     console.log(`${tag} Received ${signal}, shutting down gracefully`);
+    if (cleanup) {
+      cleanup().catch((error) => console.error(`${tag} Cleanup failed:`, error));
+    }
     server.close(async () => {
       await mongoose.connection.close(false);
       console.log(`${tag} HTTP server and MongoDB connection closed`);

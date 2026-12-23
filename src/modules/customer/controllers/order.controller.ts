@@ -21,6 +21,7 @@ import {
   generateOrderNumber,
   parsePagination,
   buildPaginationResponse,
+  buildOrderTrackingView,
 } from "../../../shared";
 import { computeBill } from "../services/pricing.service";
 import { reserveStock, restoreStock } from "../services/stock.service";
@@ -332,10 +333,12 @@ export const trackOrder = async (
       throw new AppError("Order not found", 404);
     }
 
+    const store = await Store.findById(order.storeId);
     response.data = {
       status: order.status,
       statusHistory: order.statusHistory,
       estimatedDeliveryAt: order.estimatedDeliveryAt,
+      tracking: await buildOrderTrackingView(order, store),
     };
     response.message = "Order tracking";
     return sendResponse(response, res);

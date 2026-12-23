@@ -18,6 +18,8 @@ const config = Object.freeze({
   PORT: parseInt(process.env.PORT || "3000", 10),
   NODE_ENV: process.env.NODE_ENV || "development",
   MONGO_URI: process.env.MONGO_URI || "",
+  /** Required: live tracking (socket.io Redis adapter + rider location cache). */
+  REDIS_URL: process.env.REDIS_URL || "",
   // Env list (Render dashboard) plus the deployed web panels, so a fresh
   // environment never blocks the store panel. Duplicates are removed.
   CORS_ORIGINS: [
@@ -28,8 +30,10 @@ const config = Object.freeze({
   ],
 });
 
-if (!config.MONGO_URI) {
-  throw new Error("Missing required environment variable: MONGO_URI");
+for (const key of ["MONGO_URI", "REDIS_URL"] as const) {
+  if (!config[key]) {
+    throw new Error(`Missing required environment variable: ${key}`);
+  }
 }
 
 export default config;

@@ -16,6 +16,7 @@ import {
   markDelivered,
   getRiderSummary,
 } from "../services/order.service";
+import { updateRiderLocation } from "../services/location.service";
 
 /**
  * Wraps a service call in the standard ResponseModel envelope.
@@ -82,4 +83,8 @@ export const handleDeliver = handle(
   "Order delivered",
   (req) => markDelivered(riderId(req), req.params.orderId),
   true
+);
+
+export const handleLocation = handle("Location updated", (req) =>
+  updateRiderLocation(riderId(req), req.body)
 );

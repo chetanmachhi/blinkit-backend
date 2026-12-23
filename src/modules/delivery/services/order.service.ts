@@ -14,6 +14,7 @@ import {
   RIDER_ASSIGNABLE_STATUSES,
   RIDER_PRE_PICKUP_STATUSES,
   RIDER_ACTIVE_STATUSES,
+  emitOrderUpdated,
 } from "../../../shared";
 
 /**
@@ -184,6 +185,7 @@ export const acceptOrder = async (
     throw new AppError("Go online to accept new deliveries", 409);
   }
   const order = await assignRiderToOrder({ orderId, riderId, allowReassign: false });
+  emitOrderUpdated(order);
   return toSingleView(order, riderId);
 };
 
@@ -200,6 +202,7 @@ export const releaseOrder = async (
   if (!order) {
     throw new AppError("Only orders not yet picked up can be released", 409);
   }
+  emitOrderUpdated(order);
   return toSingleView(order, riderId);
 };
 
@@ -228,6 +231,7 @@ export const markPickedUp = async (
     if (!existing) throw new AppError("Order not found", 404);
     throw new AppError(`Order cannot be picked up while it is "${existing.status}"`, 409);
   }
+  emitOrderUpdated(order);
   return toSingleView(order, riderId);
 };
 
@@ -271,6 +275,7 @@ export const markDelivered = async (
       409
     );
   }
+  emitOrderUpdated(order);
   return toSingleView(order, riderId);
 };
 

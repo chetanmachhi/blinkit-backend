@@ -1,4 +1,4 @@
-import { startServer } from "../../shared";
+import { startServer, initRealtime } from "../../shared";
 import app from "./app";
 import config from "./config/env";
 
@@ -8,4 +8,6 @@ startServer(app, {
   port: parseInt(process.env.STORE_PORT || String(config.PORT), 10),
   mongoUri: config.MONGO_URI,
   nodeEnv: config.NODE_ENV,
+  onServerCreated: (server) =>
+    initRealtime(server, { corsOrigins: config.CORS_ORIGINS, tag: "[Store-API]" }),
 });

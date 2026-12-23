@@ -48,6 +48,25 @@ export const haversineDistance = (
   return R * c;
 };
 
+/** Roads are rarely straight: straight-line distance times this ≈ road distance. */
+export const ROAD_DISTANCE_FACTOR = 1.35;
+/** Typical two-wheeler speed in city traffic. */
+export const AVG_RIDER_SPEED_KMPH = 20;
+
+/**
+ * Free ETA estimate (no routing service): straight-line distance,
+ * corrected for roads, at an average city riding speed. Minimum 1 minute.
+ */
+export const estimateTravelMinutes = (
+  fromLat: number,
+  fromLng: number,
+  toLat: number,
+  toLng: number
+): number => {
+  const km = haversineDistance(fromLat, fromLng, toLat, toLng) * ROAD_DISTANCE_FACTOR;
+  return Math.max(1, Math.round((km / AVG_RIDER_SPEED_KMPH) * 60));
+};
+
 export const isStoreOpen = (
   opensAt: string,
   closesAt: string,
