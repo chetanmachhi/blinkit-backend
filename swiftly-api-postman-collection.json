@@ -1,8 +1,8 @@
 {
   "info": {
-    "_postman_id": "blinkit-delivery-api-collection",
-    "name": "Blinkit Instant Delivery API",
-    "description": "# Blinkit Instant Grocery Delivery API Documentation\n\nComplete, production-ready REST API for the Blinkit-style instant delivery platform.\n\n### 🚀 Quick Start Guide\n1. Make sure your backend is running at `http://localhost:3000`\n2. Open **Authentication > 1. Request OTP** to send an SMS/Dev OTP to your phone.\n3. Open **Authentication > 2. Verify OTP** with OTP `123456` (or the console dev OTP) - your `accessToken` and `refreshToken` will be saved automatically!\n4. Use **Store & Catalog > Catalog Home** or **Products > List Products** to browse the catalog.\n5. Add items to cart with **Cart > Add / Update Cart Item**, check out with **Orders > Create Order**, and track live delivery with **Orders > Track Order**.\n\n### 🔑 Environment Variables\n* `baseUrl`: `http://localhost:3000/api`\n* `accessToken`: Populated automatically after OTP verification or Admin Login\n* `adminToken`: Populated automatically after Admin Login\n* `storeId`: Default store ID `6ad8eebdfce460c6fde26605`\n* `x-store-id`: Sent in headers for store-specific operations (Cart, Catalog)",
+    "_postman_id": "swiftly-delivery-api-collection",
+    "name": "Swiftly Instant Delivery API",
+    "description": "# Swiftly Instant Grocery Delivery API Documentation\n\nComplete, production-ready REST API for the Swiftly instant delivery platform.\n\n### 🚀 Quick Start Guide\n1. Make sure your backend is running at `http://localhost:3000`\n2. Open **Authentication > 1. Request OTP** to send an SMS/Dev OTP to your phone.\n3. Open **Authentication > 2. Verify OTP** with OTP `123456` (or the console dev OTP) - your `accessToken` and `refreshToken` will be saved automatically!\n4. Use **Store & Catalog > Catalog Home** or **Products > List Products** to browse the catalog.\n5. Add items to cart with **Cart > Add / Update Cart Item**, check out with **Orders > Create Order**, and track live delivery with **Orders > Track Order**.\n\n### 🔑 Environment Variables\n* `baseUrl`: `http://localhost:3000/api`\n* `accessToken`: Populated automatically after OTP verification or Admin Login\n* `adminToken`: Populated automatically after Admin Login\n* `storeId`: Default store ID `6ad8eebdfce460c6fde26605`\n* `x-store-id`: Sent in headers for store-specific operations (Cart, Catalog)",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
@@ -203,7 +203,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"admin@blinkit.com\",\n  \"password\": \"AdminPassword123!\"\n}"
+              "raw": "{\n  \"email\": \"admin@swiftly.com\",\n  \"password\": \"AdminPassword123!\"\n}"
             },
             "url": {
               "raw": "{{baseUrl}}/auth/admin/login",
@@ -391,7 +391,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"name\": \"Blinkit Dark Store - Koramangala\",\n  \"phone\": \"9876543299\",\n  \"address\": \"80 Feet Road, 4th Block, Koramangala, Bengaluru\",\n  \"location\": {\n    \"lat\": 12.9352,\n    \"lng\": 77.6245\n  },\n  \"deliveryRadiusKm\": 15,\n  \"minOrderAmount\": 9900,\n  \"deliveryFee\": 2500,\n  \"freeDeliveryAbove\": 19900,\n  \"handlingFee\": 400,\n  \"avgPrepMinutes\": 10,\n  \"opensAt\": \"00:00\",\n  \"closesAt\": \"23:59\",\n  \"timezone\": \"Asia/Kolkata\"\n}"
+              "raw": "{\n  \"name\": \"Swiftly Dark Store - Koramangala\",\n  \"phone\": \"9876543299\",\n  \"address\": \"80 Feet Road, 4th Block, Koramangala, Bengaluru\",\n  \"location\": {\n    \"lat\": 12.9352,\n    \"lng\": 77.6245\n  },\n  \"deliveryRadiusKm\": 15,\n  \"minOrderAmount\": 9900,\n  \"deliveryFee\": 2500,\n  \"freeDeliveryAbove\": 19900,\n  \"handlingFee\": 400,\n  \"avgPrepMinutes\": 10,\n  \"opensAt\": \"00:00\",\n  \"closesAt\": \"23:59\",\n  \"timezone\": \"Asia/Kolkata\"\n}"
             },
             "url": {
               "raw": "{{baseUrl}}/stores",

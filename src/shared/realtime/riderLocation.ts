@@ -21,7 +21,7 @@ const CACHE_TTL_SECONDS = 15 * 60;
 /** Older than this, a MongoDB fallback position is not shown as "live". */
 const MAX_FALLBACK_AGE_MS = 15 * 60 * 1000;
 
-const cacheKey = (riderId: string): string => `blinkit:rider:loc:${riderId}`;
+const cacheKey = (riderId: string): string => `swiftly:rider:loc:${riderId}`;
 
 export const cacheRiderLocation = async (
   riderId: string,

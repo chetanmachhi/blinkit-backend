@@ -51,7 +51,7 @@ const seedDemo = async (): Promise<void> => {
 
     console.log("[SeedDemo] Cleaning up prior demo data...");
     await Order.deleteMany({ storeId: store._id, source: "demo" });
-    await User.deleteMany({ email: { $regex: /^demo_cust_.*@blinkit\.demo$/ } });
+    await User.deleteMany({ email: { $regex: /^demo_cust_\d+@[a-z]+\.demo$/ } });
 
     console.log("[SeedDemo] Creating 30 demo customers...");
     const customerDocs = [];
@@ -62,7 +62,7 @@ const seedDemo = async (): Promise<void> => {
       customerDocs.push({
         name: `${fName} ${lName}`,
         phone,
-        email: `demo_cust_${i + 1}@blinkit.demo`,
+        email: `demo_cust_${i + 1}@swiftly.demo`,
         role: Role.CUSTOMER,
         isActive: true,
         isPhoneVerified: true,

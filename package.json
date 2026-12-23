@@ -1,7 +1,7 @@
 {
-  "name": "blinkit-backend",
+  "name": "swiftly-backend",
   "version": "1.0.0",
-  "description": "Blinkit backend (modular monolith): customer, store-admin and delivery modules in one deployable service",
+  "description": "Swiftly backend (modular monolith): customer, store-admin and delivery modules in one deployable service",
   "main": "dist/server.js",
   "scripts": {
     "dev": "ts-node-dev --respawn --transpile-only src/server.ts",

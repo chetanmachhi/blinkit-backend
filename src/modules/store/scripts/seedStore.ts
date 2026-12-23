@@ -27,11 +27,13 @@ const seedStore = async (): Promise<void> => {
     }
     const ownerHash = await hashPassword(ownerPassword);
 
-    let owner = await User.findOne({ email: ownerEmail });
+    const ownerPhone = "9888888888";
+    // Match by phone too, so an existing owner is moved to the current email.
+    let owner = await User.findOne({ $or: [{ email: ownerEmail }, { phone: ownerPhone }] });
     if (!owner) {
       owner = await User.create({
         name: "Store Owner",
-        phone: "9888888888",
+        phone: ownerPhone,
         email: ownerEmail,
         passwordHash: ownerHash,
         role: Role.ADMIN,
@@ -42,6 +44,7 @@ const seedStore = async (): Promise<void> => {
       });
       console.log(`[SeedStore] Created Store Owner: ${owner.email}`);
     } else {
+      owner.email = ownerEmail;
       owner.role = Role.ADMIN;
       owner.storeRole = StoreRole.OWNER;
       owner.passwordHash = ownerHash;
@@ -53,15 +56,16 @@ const seedStore = async (): Promise<void> => {
       console.log(`[SeedStore] Updated Store Owner: ${owner.email}`);
     }
 
-    const staffEmail = "staff@blinkit.com";
+    const staffEmail = "staff@swiftly.com";
     const staffPassword = "Staff@123456";
     const staffHash = await hashPassword(staffPassword);
 
-    let staff = await User.findOne({ email: staffEmail });
+    const staffPhone = "9777777777";
+    let staff = await User.findOne({ $or: [{ email: staffEmail }, { phone: staffPhone }] });
     if (!staff) {
       staff = await User.create({
         name: "Vadodara Staff Member",
-        phone: "9777777777",
+        phone: staffPhone,
         email: staffEmail,
         passwordHash: staffHash,
         role: Role.ADMIN,
@@ -72,6 +76,7 @@ const seedStore = async (): Promise<void> => {
       });
       console.log(`[SeedStore] Created Store Staff: ${staff.email}`);
     } else {
+      staff.email = staffEmail;
       staff.role = Role.ADMIN;
       staff.storeRole = StoreRole.STAFF;
       staff.passwordHash = staffHash;

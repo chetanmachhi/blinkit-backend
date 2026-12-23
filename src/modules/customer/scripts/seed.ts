@@ -20,7 +20,7 @@ const seed = async (): Promise<void> => {
     if (!store) {
       store = await Store.create({
         _id: new mongoose.Types.ObjectId("6ad8eebdfce460c6fde26605"),
-        name: "Blinkit Dark Store - Genda Circle, Vadodara",
+        name: "Swiftly Dark Store - Genda Circle, Vadodara",
         phone: "9876543210",
         address: "Sarabhai Campus, Near Genda Circle, Subhanpura, Vadodara, Gujarat 390023",
         isActive: true,
@@ -41,7 +41,7 @@ const seed = async (): Promise<void> => {
       });
       console.log(`[Seed] Created Store with ID: ${store._id}`);
     } else {
-      store.name = "Blinkit Dark Store - Genda Circle, Vadodara";
+      store.name = "Swiftly Dark Store - Genda Circle, Vadodara";
       store.address = "Sarabhai Campus, Near Genda Circle, Subhanpura, Vadodara, Gujarat 390023";
       store.location = {
         type: "Point",
@@ -58,12 +58,14 @@ const seed = async (): Promise<void> => {
     }
 
     const adminEmail = config.ADMIN_BOOTSTRAP_EMAIL;
-    let admin = await User.findOne({ email: adminEmail });
+    const adminPhone = "9999999999";
+    // Match by phone too, so an existing admin is moved to the current email.
+    let admin = await User.findOne({ $or: [{ email: adminEmail }, { phone: adminPhone }] });
     if (!admin) {
       const passwordHash = await hashPassword(config.ADMIN_BOOTSTRAP_PASSWORD);
       admin = await User.create({
         name: "System Admin",
-        phone: "9999999999",
+        phone: adminPhone,
         email: adminEmail,
         passwordHash,
         role: Role.ADMIN,
@@ -73,6 +75,10 @@ const seed = async (): Promise<void> => {
       });
       console.log(`[Seed] Created Admin: ${admin.email}`);
     } else {
+      if (admin.email !== adminEmail) {
+        admin.email = adminEmail;
+        await admin.save();
+      }
       console.log(`[Seed] Admin exists: ${admin.email}`);
     }
 
@@ -512,7 +518,7 @@ const seed = async (): Promise<void> => {
         storeId: null,
       },
       {
-        code: "BLINKIT20",
+        code: "SWIFTLY20",
         description: "20% off up to ₹100 on orders above ₹299",
         type: CouponType.PERCENT,
         value: 20, // percent (flat coupons are in paise)

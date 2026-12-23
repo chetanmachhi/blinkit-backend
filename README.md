@@ -1,4 +1,4 @@
-# Blinkit Backend (modular monolith)
+# Swiftly Backend (modular monolith)
 
 One repo, one `npm install`, one process, one port, one deploy, with each
 domain kept in its own folder so it can be split into a microservice later.
@@ -94,7 +94,7 @@ Free stack: OpenFreeMap tiles (no key), MapLibre on web and native, socket.io + 
 
 1. The rider app sends a GPS fix (`PATCH /api/v1/delivery/me/location`) at most every 10 s,
    and only after moving 50 m, while the rider has an active order.
-2. The backend caches it in Redis (`blinkit:rider:loc:<riderId>`, 15 min TTL), writes it to
+2. The backend caches it in Redis (`swiftly:rider:loc:<riderId>`, 15 min TTL), writes it to
    `users.lastLocation` at most once a minute, and pushes it over socket.io:
    - `store:<storeId>`: every store with an active order for that rider (from acceptance)
    - `order:<orderId>`: only once the order is `out_for_delivery` (customer privacy)

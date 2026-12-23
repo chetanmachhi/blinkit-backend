@@ -48,7 +48,7 @@ const config: StoreConfig = Object.freeze({
     .map((s) => s.trim()),
   DEFAULT_STORE_ID: process.env.DEFAULT_STORE_ID!,
   ENABLE_DEMO_TOOLS: (process.env.ENABLE_DEMO_TOOLS ?? "true") === "true",
-  STORE_OWNER_EMAIL: process.env.STORE_OWNER_EMAIL || "owner@blinkit.com",
+  STORE_OWNER_EMAIL: process.env.STORE_OWNER_EMAIL || "owner@swiftly.com",
   // Only used by the seed script, which refuses to run without it.
   STORE_OWNER_PASSWORD: process.env.STORE_OWNER_PASSWORD || "",
 });

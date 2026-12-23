@@ -4,12 +4,12 @@ import config from "./config/env";
 import { onDeliveryDatabaseReady } from "./modules/delivery";
 
 startServer(app, {
-  name: "Blinkit-Backend",
+  name: "Swiftly-Backend",
   port: config.PORT,
   mongoUri: config.MONGO_URI,
   nodeEnv: config.NODE_ENV,
   onServerCreated: (server) =>
-    initRealtime(server, { corsOrigins: config.CORS_ORIGINS, tag: "[Blinkit-Backend]" }),
+    initRealtime(server, { corsOrigins: config.CORS_ORIGINS, tag: "[Swiftly-Backend]" }),
   onDatabaseReady: async () => {
     await repairOrderIndexes();
     await onDeliveryDatabaseReady();

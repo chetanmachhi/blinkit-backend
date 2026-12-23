@@ -15,7 +15,7 @@ import { customerModule } from "./modules/customer";
  * To split a module out later, run src/modules/<name>/server.ts on its own.
  */
 const app = createHttpApp({
-  serviceName: "blinkit-backend",
+  serviceName: "swiftly-backend",
   nodeEnv: config.NODE_ENV,
   corsOrigins: config.CORS_ORIGINS,
   mounts: [storeModule(), deliveryModule(), customerModule()],

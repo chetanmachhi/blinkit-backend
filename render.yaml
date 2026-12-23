@@ -1,6 +1,7 @@
 services:
   # One service runs every module (customer, store-admin, delivery).
   - type: web
+    # Service name is kept: renaming it would create a new Render service and URL.
     name: blinkit-backend
     runtime: node
     plan: free
@@ -35,7 +36,7 @@ services:
       - key: DEV_FIXED_OTP
         value: 123456
       - key: ADMIN_BOOTSTRAP_EMAIL
-        value: admin@blinkit.com
+        value: admin@swiftly.com
       - key: ADMIN_BOOTSTRAP_PASSWORD
         sync: false
       - key: ENABLE_DEMO_TOOLS

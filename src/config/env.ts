@@ -4,7 +4,7 @@ loadEnv();
 
 /** Web apps that must always be able to call this API. */
 const DEFAULT_WEB_ORIGINS = [
-  "https://blinkit-store-web.vercel.app", // store panel (Vercel)
+  "https://blinkit-store-web.vercel.app", // store panel (Vercel; deployed hostname, keep until the domain changes)
   "http://localhost:5173", // store panel (local dev)
   "http://localhost:3000",
 ];

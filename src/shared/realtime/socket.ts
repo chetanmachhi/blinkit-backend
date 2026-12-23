@@ -130,7 +130,7 @@ export const initRealtime = async (
     pingInterval: 25000,
     pingTimeout: 20000,
   });
-  instance.adapter(createAdapter(pub, sub, { key: "blinkit:socket.io" }));
+  instance.adapter(createAdapter(pub, sub, { key: "swiftly:socket.io" }));
 
   instance.use(async (socket, next) => {
     const token = socket.handshake.auth?.token;
